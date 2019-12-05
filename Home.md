@@ -1,4 +1,5 @@
 # Java Strings and Immutability
+
 # Background
 Java strings are immutable - when we allocate a string that the reference point to an object on the heap. 
 String are immutable and are allocated to the String pool
@@ -9,14 +10,16 @@ It is possible for several String refences to point to the same heap reference v
 In our test framework we have been using String and reallocated them new values (e.g. with replace) – the concern was that this might cause in very long running scenarios (e.g. where we leave the framework running as a monitoring tool us to run out of memory).
 This testing aimed to assess in Java 8, how much of problem this may be.
 
-Measuring Java Memory.
+## Measuring Java Memory.
 To look at the heap size - stack size
 java -XX:+PrintFlagsFinal -version | findstr /i "HeapSize ThreadStackSize"
+
 We can measure the size fot he string using the following
 java -XX:+PrintFlagsFinal -version | findstr /i "String“
 
 
 # Measuring things
+Some of the ueful flags are
 1	-XX:+PrintFlagsFinal
 1	-XX:+PrintStringTableStatistics
 
@@ -44,20 +47,20 @@ Using the intern method was run on the limited strings (result 7) and the random
 
 # Testing done
 The testing compared and contrasted using 
-•	**Case A** a small set of strings (likely to be in the heap) 
-•	**Case B** versus a large set of strings (random strings that were unlikely to be in the heap). The heap rapidly was rapidly filled with ‘unusual and unrepeated strings’ – 10 million times with 405 random strings.
-This was tested
-•	**String and case A** Tested an allocated set of data using String allocations from a small set of strings - 450 strings - repeated many millions of times to allocate the strings - Result 1
-•	**String and case B **Tested an allocated set of data using String allocations from a large randomised set of strings - Result 2
-•	**Mutable String Builder and Case A **Tested an allocated set of data using StringBuilder from a small set of strings - 450 strings - repeated many millions of times to allocate the strings - Result 3
-•	**Mutable String Builder Tested and case B** an allocated set of data using String Builder from a large randomised set of strings - Result 4
-•	**Mutable String Buffer Tested and case B** an allocated set of data using String Builder from a large randomised set of strings - Result 5
-•	Case A String with intern() method added – this allowed garbage collection to act upon the data. This case was done with a large set of randomised data -  thus low chance of finding match in the heap. Result 6
-•	Case B String with intern() method added – this allowed garbage collection to act upon the data. This case was done with a small set of known strings -  thus high chance of finding match in the heap. Result 7
+* **Case A** a small set of strings (likely to be in the heap) 
+* **Case B** versus a large set of strings (random strings that were unlikely to be in the heap). The heap rapidly was rapidly filled with ‘unusual and unrepeated strings’ – 10 million times with 405 random strings.
+* This was tested
+* **String and case A** Tested an allocated set of data using String allocations from a small set of strings - 450 strings - repeated many millions of times to allocate the strings - Result 1
+* **String and case B **Tested an allocated set of data using String allocations from a large randomised set of strings - Result 2
+* **Mutable String Builder and Case A **Tested an allocated set of data using StringBuilder from a small set of strings - 450 strings - repeated many millions of times to allocate the strings - Result 3
+* **Mutable String Builder Tested and case B** an allocated set of data using String Builder from a large randomised set of strings - Result 4
+* **Mutable String Buffer Tested and case B** an allocated set of data using String Builder from a large randomised set of strings - Result 5
+* Case A String with intern() method added – this allowed garbage collection to act upon the data. This case was done with a large set of randomised data -  thus low chance of finding match in the heap. Result 6
+* Case B String with intern() method added – this allowed garbage collection to act upon the data. This case was done with a small set of known strings -  thus high chance of finding match in the heap. Result 7
 
 Test were carried out twice -  one using JConsole and once suing J Visual VM
-•	JConsole test were for 4 million cycles 
-•	JVisualVM were for 10 million iterations
+* JConsole test were for 4 million cycles 
+* JVisualVM were for 10 million iterations
 
 Each cycle had 450 string allocations.
 
