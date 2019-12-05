@@ -5,23 +5,25 @@ Java strings are immutable - when we allocate a string that the reference point 
 String are immutable and are allocated to the String pool
 String abc  = “abc” not the same as String abc =  new String(abc);
 It is possible for several String refences to point to the same heap reference value. When they are no longer being pointed at - what happens?? 
-•	In the old days, before Java 7, String data would build up in their String pool - and out of memory exception could happen.
-•	In Java 7 the String elements were moved to the heap - there is a distinct pool for the string objects, but this is Garbage collected
+* In the old days, before Java 7, String data would build up in their String pool - and out of memory exception could happen.
+* In Java 7 the String elements were moved to the heap - there is a distinct pool for the string objects, but this is Garbage collected
 In our test framework we have been using String and reallocated them new values (e.g. with replace) – the concern was that this might cause in very long running scenarios (e.g. where we leave the framework running as a monitoring tool us to run out of memory).
 This testing aimed to assess in Java 8, how much of problem this may be.
 
 ## Measuring Java Memory.
 To look at the heap size - stack size
-java -XX:+PrintFlagsFinal -version | findstr /i "HeapSize ThreadStackSize"
+
+* java -XX:+PrintFlagsFinal -version | findstr /i "HeapSize ThreadStackSize"
 
 We can measure the size fot he string using the following
-java -XX:+PrintFlagsFinal -version | findstr /i "String“
+
+* java -XX:+PrintFlagsFinal -version | findstr /i "String“
 
 
 # Measuring things
 Some of the ueful flags are
-1	-XX:+PrintFlagsFinal
-1	-XX:+PrintStringTableStatistics
+* -XX:+PrintFlagsFinal
+* -XX:+PrintStringTableStatistics
 
 There are some tools that part of the JDK -  see your bin folder
 •	Jconsole
@@ -49,8 +51,9 @@ Using the intern method was run on the limited strings (result 7) and the random
 The testing compared and contrasted using 
 * **Case A** a small set of strings (likely to be in the heap) 
 * **Case B** versus a large set of strings (random strings that were unlikely to be in the heap). The heap rapidly was rapidly filled with ‘unusual and unrepeated strings’ – 10 million times with 405 random strings.
-* This was tested
-* **String and case A** Tested an allocated set of data using String allocations from a small set of strings - 450 strings - repeated many millions of times to allocate the strings - Result 1
+
+## This was tested 
+**String and case A** Tested an allocated set of data using String allocations from a small set of strings - 450 strings - repeated many millions of times to allocate the strings - Result 1
 * **String and case B **Tested an allocated set of data using String allocations from a large randomised set of strings - Result 2
 * **Mutable String Builder and Case A **Tested an allocated set of data using StringBuilder from a small set of strings - 450 strings - repeated many millions of times to allocate the strings - Result 3
 * **Mutable String Builder Tested and case B** an allocated set of data using String Builder from a large randomised set of strings - Result 4
@@ -64,4 +67,4 @@ Test were carried out twice -  one using JConsole and once suing J Visual VM
 
 Each cycle had 450 string allocations.
 
-Resutls are in the attached document.
+Results are in the attached document.
