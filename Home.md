@@ -47,13 +47,12 @@ You can increase the size of the StringTableSize – use a large prime number id
 * Use of the .intern() method on the string to mark it ready for Garbage Collection
 
 # Conclusions
-The testing showed on Java 8, that the performance for that the behaviour had not observed difference between using String and String builder / string buffer. The approach repeatedly allocated strings from
+The testing showed on Java 8, that the behaviour observed a difference between using String and String builder / string buffer. The approach repeatedly allocated strings from
 * A relatively small set of strings (approx. 450) 
-* or a large number of strings (suing large random strings.
+* or a large number of strings (suing large random strings)
+Thus, at this stage, there is a desire to update DX CERES to replace allocated String with String Builder or String Buffer. 
 
-Thus at this stage, there is no immediate desire to update DX CERES to replace allocated String with String Builder or String Buffer. 
-
-String buffer is synchronised, and is slower than String Builder -  it took 40% longer to run across the randomised data.
+String buffer is synchronised, and is slower than String Builder - it took 10% longer to run across the randomised data.
 Using the intern method was run on the limited strings (result 7) and the randomised data (result 6) and there were no specific observations made.
 
 # Testing Structure
@@ -77,3 +76,5 @@ Test were carried out twice -  one using JConsole and once suing J Visual VM
 Each cycle had 450 string allocations.
 
 Results are in the attached document.
+
+![DetailedResultsTable](file:///C:/temp/Captureabcde.jpg)
