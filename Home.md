@@ -75,6 +75,4 @@ Test were carried out twice -  one using JConsole and once suing J Visual VM
 
 Each cycle had 450 string allocations.
 
-Results are in the attached document.
-
-![DetailedResultsTable](file:///C:/temp/Captureabcde.jpg)
+Results are in the attached document - see the docs folders
