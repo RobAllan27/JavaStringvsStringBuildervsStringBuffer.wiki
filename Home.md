@@ -6,9 +6,16 @@ String are immutable and are allocated to the String pool
 String abc  = “abc” not the same as String abc =  new String(abc);
 It is possible for several String refences to point to the same heap reference value. When they are no longer being pointed at - what happens?? 
 * In the old days, before Java 7, String data would build up in their String pool - and out of memory exception could happen.
-* In Java 7 the String elements were moved to the heap - there is a distinct pool for the string objects, but this is Garbage collected
+* In Java 7 the String elements were moved to the heap - there is a distinct pool for the string objects, but this is Garbage collected.
+
 In our test framework we have been using String and reallocated them new values (e.g. with replace) – the concern was that this might cause in very long running scenarios (e.g. where we leave the framework running as a monitoring tool us to run out of memory).
-This testing aimed to assess in Java 8, how much of problem this may be.
+
+**This testing aimed to assess in Java 8, how much of problem this may be.**
+
+Here is some theory discussion that someone has posted..
+[string-vs-stringbuilder-vs-stringbuffer-in-java](https://stackabuse.com/string-vs-stringbuilder-vs-stringbuffer-in-java/)
+
+This testing aligns with that theory, and proposes a migration for our test framework.
 
 ## Measuring Java Memory.
 To look at the heap size - stack size
